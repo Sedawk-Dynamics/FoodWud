@@ -43,7 +43,7 @@ export default function AboutSection() {
           transition={{ duration: 0.6, delay: 0.1 }}
           className="text-center font-serif text-4xl md:text-5xl lg:text-6xl text-[#0d3d1a] mb-16 text-balance"
         >
-          Bringing Darjeeling&apos;s Goodness<br />
+          Bringing Himalayan Goodness<br />
           <span className="text-green-gradient font-italic italic">To Every Home</span>
         </motion.h2>
 
@@ -58,7 +58,7 @@ export default function AboutSection() {
             <div className="relative rounded-3xl overflow-hidden shadow-2xl shadow-green-900/20 aspect-[4/3]">
               <Image
                 src="/images/about-darjeeling.png"
-                alt="Darjeeling tea gardens — the source of Foodwud products"
+                alt="Northeast Himalayan tea gardens — the source of Foodwud products"
                 fill
                 className="object-cover"
                 sizes="(max-width: 1024px) 100vw, 50vw"

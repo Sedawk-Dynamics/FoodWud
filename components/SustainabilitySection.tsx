@@ -7,7 +7,7 @@ import Image from 'next/image'
 const commitments = [
   {
     title: 'Farmer First',
-    desc: 'We work directly with farmers across Darjeeling, West Bengal to ensure fair pricing and sustainable agricultural practices.',
+    desc: 'We work directly with farmers across the northeast Himalayan hills of West Bengal to ensure fair pricing and sustainable agricultural practices.',
   },
   {
     title: 'Eco Packaging',

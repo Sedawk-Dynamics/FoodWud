@@ -19,8 +19,8 @@ const playfairDisplay = Playfair_Display({
 export const metadata: Metadata = {
   title: 'Foodwud Private Limited — Pure by Nature, Trusted for Generations',
   description:
-    'Foodwud Pvt. Ltd. is a premium FMCG company from Darjeeling, West Bengal, delivering safe, hygienic, and high-quality food products — Tea, Spices, Fox Nuts, Honey and more.',
-  keywords: 'Foodwud, FMCG, Darjeeling tea, spices, fox nuts, honey, premium food, natural food',
+    'Foodwud Pvt. Ltd. is a premium FMCG company from the Himalayan foothills of West Bengal, delivering safe, hygienic, and high-quality food products — Tea, Spices, Fox Nuts, Honey and more.',
+  keywords: 'Foodwud, FMCG, Himalayan tea, spices, fox nuts, honey, premium food, natural food',
   authors: [{ name: 'Foodwud Private Limited' }],
   icons: {
     icon: [

@@ -93,7 +93,7 @@ export default function Footer() {
                 Ready to Partner with Foodwud?
               </h3>
               <p className="text-[#0d3d1a]/70 text-sm">
-                Join our network of distributors and retailers. Bring Darjeeling&apos;s finest to your customers.
+                Join our network of distributors and retailers. Bring the finest of the Himalayan hills to your customers.
               </p>
             </div>
             <motion.button
@@ -237,7 +237,7 @@ export default function Footer() {
             <svg width="12" height="12" viewBox="0 0 24 24" fill="#c9a227">
               <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
             </svg>
-            <span>in Darjeeling</span>
+            <span>in India</span>
           </div>
         </div>
       </div>

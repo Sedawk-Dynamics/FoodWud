@@ -44,7 +44,7 @@ const featured = {
   name: 'Upton Tea',
   category: 'Tea',
   tagline: 'Every Sip, Pure Satisfaction',
-  desc: 'Experience the rich aroma and balanced flavour of our premium Assam and Darjeeling tea blend, carefully selected and hygienically packed to bring freshness and quality to every cup.',
+  desc: 'Experience the rich aroma and balanced flavour of our premium Assam and Himalayan hill tea blend, carefully selected and hygienically packed to bring freshness and quality to every cup.',
   ranges: [
     {
       label: 'Pouch',
@@ -96,7 +96,7 @@ const featured = {
   ] satisfies TeaRange[],
   highlights: ['Rich Aroma', 'Strong Colour', 'Refreshing Taste', 'Hygienically Packed', 'Excellent Value for Money'],
   details: [
-    { label: 'Blend', value: 'Premium Assam & Darjeeling' },
+    { label: 'Blend', value: 'Premium Assam & Himalayan Hill' },
     { label: 'Range', value: 'Pouch, Gold, Jar Premium, Jar Platinum' },
     { label: 'Sachets & Pouches', value: '₹5 and ₹10 sachets, 50g, 100g, 250g' },
     { label: 'Jars', value: '250g, 500g, 1kg, 3kg' },

@@ -12,7 +12,7 @@ const features = [
       </svg>
     ),
     title: 'Pure & Natural',
-    desc: 'Sourced from the finest tea gardens of Darjeeling',
+    desc: 'Sourced from the finest tea gardens of the northeast Himalayan hills',
   },
   {
     icon: (
