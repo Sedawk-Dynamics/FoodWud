@@ -205,7 +205,7 @@ export function TaglineMarquee() {
       <Marquee
         speed={60}
         items={['Pure by Nature', 'Trusted for Generations', 'Good Food Builds Good Life', 'Every Sip, Pure Satisfaction']}
-        itemClassName="font-serif text-5xl md:text-7xl lg:text-8xl text-outline-green hover:text-[#1a5c2a] transition-colors duration-500"
+        itemClassName="font-serif text-5xl md:text-7xl lg:text-8xl text-[#0d3d1a] hover:text-[#a8841a] transition-colors duration-500"
         separator={<LeafMark size={36} />}
       />
     </div>

@@ -12,7 +12,7 @@ import { Reveal, Eyebrow, ease } from './Reveal'
 const contents = [
   { id: 'ctc', title: 'What CTC means', sub: 'Crush, tear, curl', image: '/products/upton-tea-jar-premium.jpeg' },
   { id: 'chai', title: 'Making chai', sub: 'Five steps on the stove', image: '/products/upton-tea-gold.jpeg' },
-  { id: 'twists', title: 'Give it a twist', sub: 'Elaichi, adrak & more', image: '/image.png' },
+  { id: 'twists', title: 'Give it a twist', sub: 'Elaichi, adrak & more', image: '/products/upton-tea-poster.png' },
   { id: 'range', title: 'Pick your pack', sub: 'Four Upton Tea packs', image: '/products/upton-tea-pouch.jpeg' },
   { id: 'storing', title: 'Keeping tea fresh', sub: 'Once the pack is open', image: '/products/upton-tea-jar-platinum.jpeg' },
   { id: 'origin', title: 'From the hills', sub: 'Assam & Himalayan hill tea', image: '/images/about-darjeeling.png' },
@@ -255,8 +255,14 @@ function Twists() {
         </AnimatePresence>
       </div>
 
-      <div className="relative aspect-square max-w-lg w-full mx-auto lg:ml-auto rounded-3xl overflow-hidden shadow-2xl shadow-[#0d3d1a]/20">
-        <Image src="/image.png" alt="Upton Tea range with a cup of chai" fill className="object-cover" sizes="(max-width: 1024px) 100vw, 40vw" />
+      <div className="relative aspect-[506/701] w-full max-w-sm lg:max-w-md mx-auto rounded-3xl overflow-hidden shadow-2xl shadow-[#0d3d1a]/20 bg-[#0d3d1a]">
+        <Image
+          src="/products/upton-tea-poster.png"
+          alt="Upton Tea poster showing the full range of packs"
+          fill
+          className="object-cover"
+          sizes="(max-width: 1024px) 384px, 448px"
+        />
       </div>
     </div>
   )
