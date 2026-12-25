@@ -3,6 +3,7 @@
 import { useRef, useState } from 'react'
 import { motion, useInView } from 'framer-motion'
 import Image from 'next/image'
+import { FloatingLeaves, SplitWords } from './fx'
 
 const brands = [
   {
@@ -59,8 +60,9 @@ export default function BrandsSection() {
   const activeBrand = brands.find((b) => b.id === active)!
 
   return (
-    <section id="brands" ref={ref} className="py-24 lg:py-32 bg-[#faf8f2]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="brands" ref={ref} className="relative py-24 lg:py-32 bg-[#faf8f2] overflow-hidden">
+      <FloatingLeaves opacity={0.08} count={4} />
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -79,7 +81,8 @@ export default function BrandsSection() {
             <span className="h-px w-12 bg-[#c9a227]" />
           </div>
           <h2 className="font-serif text-4xl md:text-5xl lg:text-6xl text-[#0d3d1a] mb-4 text-balance">
-            Brands Built on <span className="italic text-green-gradient">Trust & Purity</span>
+            <SplitWords text="Brands Built on" />{' '}
+            <SplitWords text="Trust & Purity" className="italic text-green-gradient" delay={0.25} />
           </h2>
           <p className="text-[#4a6650] text-base max-w-xl mx-auto leading-relaxed">
             Each Foodwud brand carries the same promise — quality you can see, taste you can trust, and safety you can count on.
@@ -97,13 +100,21 @@ export default function BrandsSection() {
             <button
               key={brand.id}
               onClick={() => setActive(brand.id)}
-              className={`px-5 py-2.5 rounded-full text-sm font-semibold transition-all duration-300 cursor-pointer border ${
+              aria-pressed={active === brand.id}
+              className={`relative px-5 py-2.5 rounded-full text-sm font-semibold transition-colors duration-300 cursor-pointer border ${
                 active === brand.id
-                  ? 'bg-[#0d3d1a] text-[#c9a227] border-[#0d3d1a]'
+                  ? 'text-[#c9a227] border-[#0d3d1a]'
                   : 'bg-white text-[#4a6650] border-[#d4e8d4] hover:border-[#0d3d1a] hover:text-[#0d3d1a]'
               }`}
             >
-              {brand.name}
+              {active === brand.id && (
+                <motion.span
+                  layoutId="brand-pill"
+                  className="absolute inset-0 rounded-full bg-[#0d3d1a] shadow-lg shadow-green-900/20"
+                  transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                />
+              )}
+              <span className="relative">{brand.name}</span>
             </button>
           ))}
         </motion.div>
@@ -117,18 +128,26 @@ export default function BrandsSection() {
           className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center"
         >
           {/* Image */}
-          <div className={`relative rounded-3xl overflow-hidden shadow-2xl shadow-green-900/10 ${activeBrand.id === 'upton-tea' ? 'aspect-[3/4] w-full max-w-md mx-auto' : 'aspect-[4/3]'}`}>
+          <div className={`group relative rounded-3xl overflow-hidden shadow-2xl shadow-green-900/10 ${activeBrand.id === 'upton-tea' ? 'aspect-[3/4] w-full max-w-md mx-auto' : 'aspect-[4/3]'}`}>
             <div
               className="absolute inset-0"
               style={{ background: `linear-gradient(135deg, ${activeBrand.color}ee, ${activeBrand.color}99)` }}
             />
-            <Image
-              src={activeBrand.image}
-              alt={`${activeBrand.name} product lineup`}
-              fill
-              className="object-cover"
-              sizes="(max-width: 1024px) 100vw, 50vw"
-            />
+            <motion.div
+              className="absolute inset-0"
+              initial={{ scale: 1.12 }}
+              animate={{ scale: 1 }}
+              transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <Image
+                src={activeBrand.image}
+                alt={`${activeBrand.name} product lineup`}
+                fill
+                className="object-cover group-hover:scale-105 transition-transform duration-1000"
+                sizes="(max-width: 1024px) 100vw, 50vw"
+              />
+            </motion.div>
+            <div className="absolute inset-0 ring-1 ring-inset ring-[#c9a227]/0 group-hover:ring-[#c9a227]/60 rounded-3xl transition-all duration-500" />
             {/* Highlight badge */}
             <div className="absolute top-5 left-5">
               <span className="px-3 py-1.5 rounded-full text-xs font-bold bg-[#c9a227] text-[#0d3d1a]">
@@ -147,13 +166,16 @@ export default function BrandsSection() {
 
             {/* Tags */}
             <div className="flex flex-wrap gap-2">
-              {activeBrand.tags.map((tag) => (
-                <span
+              {activeBrand.tags.map((tag, i) => (
+                <motion.span
                   key={tag}
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.35, delay: 0.15 + i * 0.06 }}
                   className="px-3 py-1.5 rounded-full text-xs font-medium bg-[#e8f5e9] text-[#1a5c2a] border border-[#c3e6c3]"
                 >
                   {tag}
-                </span>
+                </motion.span>
               ))}
             </div>
 
@@ -201,7 +223,8 @@ export default function BrandsSection() {
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.5, delay: 0.4 + i * 0.1 }}
               onClick={() => setActive(brand.id)}
-              className={`cursor-pointer rounded-2xl p-4 border transition-all duration-300 ${
+              whileHover={{ y: -6 }}
+              className={`group cursor-pointer rounded-2xl p-4 border transition-[border-color,box-shadow,background-color] duration-300 ${
                 active === brand.id
                   ? 'border-[#0d3d1a] bg-[#0d3d1a]/5 shadow-md'
                   : 'border-[#d4e8d4] bg-white hover:border-[#c9a227] hover:shadow-sm'
@@ -212,7 +235,7 @@ export default function BrandsSection() {
                   src={brand.image}
                   alt={brand.name}
                   fill
-                  className={brand.id === 'upton-tea' ? 'object-cover object-top' : 'object-cover'}
+                  className={`${brand.id === 'upton-tea' ? 'object-cover object-top' : 'object-cover'} group-hover:scale-110 transition-transform duration-700`}
                   sizes="(max-width: 768px) 50vw, 25vw"
                 />
               </div>

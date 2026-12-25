@@ -4,20 +4,27 @@ import { useState, useEffect } from 'react'
 import { motion, AnimatePresence, useScroll } from 'framer-motion'
 import { Menu, X, Leaf } from 'lucide-react'
 import Image from 'next/image'
+import { usePathname, useRouter } from 'next/navigation'
 
 const navLinks = [
   { label: 'Home', href: '#home' },
   { label: 'About Us', href: '#about' },
   { label: 'Our Products', href: '#products' },
   { label: 'Our Brands', href: '#brands' },
+  { label: 'Tea Guide', href: '/tea-guide' },
   { label: 'Why Us', href: '#why-us' },
   { label: 'Contact Us', href: '#contact' },
 ]
 
 export default function Navbar() {
+  const pathname = usePathname()
+  const router = useRouter()
+  const isHome = pathname === '/'
   const [isScrolled, setIsScrolled] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
-  const [activeLink, setActiveLink] = useState('Home')
+  const [activeLink, setActiveLink] = useState(
+    navLinks.find((l) => l.href === pathname)?.label ?? (pathname === '/' ? 'Home' : '')
+  )
   const { scrollYProgress } = useScroll()
   const [progress, setProgress] = useState(0)
 
@@ -37,6 +44,16 @@ export default function Navbar() {
   const handleNavClick = (label: string, href: string) => {
     setActiveLink(label)
     setMobileOpen(false)
+    // Other pages: "/tea-guide" style routes, or homepage sections reached from another page
+    if (href.startsWith('/')) {
+      if (href !== pathname) router.push(href)
+      else window.scrollTo({ top: 0, behavior: 'smooth' })
+      return
+    }
+    if (!isHome) {
+      router.push(`/${href}`)
+      return
+    }
     const el = document.querySelector(href)
     if (el) el.scrollIntoView({ behavior: 'smooth' })
   }
@@ -63,8 +80,11 @@ export default function Navbar() {
         <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
           {/* Logo */}
           <motion.a
-            href="#home"
-            onClick={() => handleNavClick('Home', '#home')}
+            href="/#home"
+            onClick={(e) => {
+              e.preventDefault()
+              handleNavClick('Home', '#home')
+            }}
             whileHover={{ scale: 1.03 }}
             whileTap={{ scale: 0.97 }}
             className="flex items-center gap-2 cursor-pointer"
@@ -85,7 +105,7 @@ export default function Navbar() {
               <li key={link.label}>
                 <button
                   onClick={() => handleNavClick(link.label, link.href)}
-                  className={`relative px-4 py-2 text-sm font-medium transition-colors duration-200 nav-link-underline cursor-pointer ${
+                  className={`relative px-3 xl:px-4 py-2 text-sm font-medium transition-colors duration-200 nav-link-underline cursor-pointer ${
                     activeLink === link.label
                       ? 'text-[#1a5c2a]'
                       : 'text-[#0d3d1a] hover:text-[#1a5c2a]'

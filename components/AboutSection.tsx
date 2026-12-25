@@ -3,6 +3,7 @@
 import { useRef } from 'react'
 import { motion, useInView } from 'framer-motion'
 import Image from 'next/image'
+import { FloatingLeaves, Parallax, SplitWords } from './fx'
 
 const stats = [
   { value: '100%', label: 'Trusted Quality' },
@@ -18,8 +19,9 @@ export default function AboutSection() {
   const inView = useInView(ref, { once: true, margin: '-100px' })
 
   return (
-    <section id="about" ref={ref} className="py-24 lg:py-32 bg-[#faf8f2]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="about" ref={ref} className="relative py-24 lg:py-32 bg-[#faf8f2] overflow-hidden">
+      <FloatingLeaves />
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Label */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -37,15 +39,11 @@ export default function AboutSection() {
           <span className="h-px w-12 bg-[#c9a227]" />
         </motion.div>
 
-        <motion.h2
-          initial={{ opacity: 0, y: 20 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, delay: 0.1 }}
-          className="text-center font-serif text-4xl md:text-5xl lg:text-6xl text-[#0d3d1a] mb-16 text-balance"
-        >
-          Bringing Himalayan Goodness<br />
-          <span className="text-green-gradient font-italic italic">To Every Home</span>
-        </motion.h2>
+        <h2 className="text-center font-serif text-4xl md:text-5xl lg:text-6xl text-[#0d3d1a] mb-16 text-balance">
+          <SplitWords text="Bringing Himalayan Goodness" />
+          <br />
+          <SplitWords text="To Every Home" className="text-green-gradient italic" delay={0.3} />
+        </h2>
 
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
           {/* Image Block */}
@@ -55,23 +53,36 @@ export default function AboutSection() {
             transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
             className="relative"
           >
-            <div className="relative rounded-3xl overflow-hidden shadow-2xl shadow-green-900/20 aspect-[4/3]">
-              <Image
-                src="/images/about-darjeeling.png"
-                alt="Northeast Himalayan tea gardens — the source of Foodwud products"
-                fill
-                className="object-cover"
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                loading="eager"
-              />
+            <div className="group relative rounded-3xl overflow-hidden shadow-2xl shadow-green-900/20 aspect-[4/3]">
+              <Parallax offset={30} scale={1.15} className="absolute inset-0">
+                <Image
+                  src="/images/about-darjeeling.png"
+                  alt="Northeast Himalayan tea gardens — the source of Foodwud products"
+                  fill
+                  className="object-cover group-hover:scale-105 transition-transform duration-1000"
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  loading="eager"
+                />
+              </Parallax>
               <div className="absolute inset-0 bg-gradient-to-tr from-[#0d3d1a]/30 to-transparent" />
+              {/* Floating label */}
+              <div className="absolute top-5 left-5 animate-bob-slow">
+                <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/90 backdrop-blur-md text-[#0d3d1a] text-xs font-semibold shadow-lg">
+                  <span className="w-2 h-2 rounded-full bg-[#c9a227] animate-pulse" />
+                  From the Himalayan foothills
+                </span>
+              </div>
             </div>
 
             {/* Floating Stats Card */}
             <motion.div
               initial={{ opacity: 0, scale: 0.8 }}
-              animate={inView ? { opacity: 1, scale: 1 } : {}}
-              transition={{ duration: 0.5, delay: 0.5 }}
+              animate={inView ? { opacity: 1, scale: 1, y: [0, -10, 0] } : {}}
+              transition={{
+                duration: 0.5,
+                delay: 0.5,
+                y: { duration: 5, repeat: Infinity, ease: 'easeInOut', delay: 1 },
+              }}
               className="absolute -bottom-8 -right-4 lg:-right-10 bg-white rounded-2xl p-5 shadow-xl border border-[#d4e8d4] grid grid-cols-2 gap-4 w-60"
             >
               {stats.map((stat) => (
@@ -144,13 +155,17 @@ export default function AboutSection() {
             <div>
               <p className="text-[#0d3d1a] font-semibold text-sm mb-3">Our Core Values</p>
               <div className="flex flex-wrap gap-2">
-                {values.map((val) => (
-                  <span
+                {values.map((val, i) => (
+                  <motion.span
                     key={val}
-                    className="px-3 py-1.5 rounded-full text-xs font-medium bg-[#0d3d1a] text-[#c9a227] border border-[#1a5c2a]"
+                    initial={{ opacity: 0, scale: 0.6 }}
+                    animate={inView ? { opacity: 1, scale: 1 } : {}}
+                    transition={{ type: 'spring', stiffness: 260, damping: 16, delay: 0.6 + i * 0.07 }}
+                    whileHover={{ y: -3 }}
+                    className="px-3 py-1.5 rounded-full text-xs font-medium bg-[#0d3d1a] text-[#c9a227] border border-[#1a5c2a] hover:bg-[#c9a227] hover:text-[#0d3d1a] transition-colors cursor-default"
                   >
                     {val}
-                  </span>
+                  </motion.span>
                 ))}
               </div>
             </div>

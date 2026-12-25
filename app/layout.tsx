@@ -17,6 +17,7 @@ const playfairDisplay = Playfair_Display({
 })
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://www.foodwud.com'),
   title: 'Foodwud Private Limited — Pure by Nature, Trusted for Generations',
   description:
     'Foodwud Pvt. Ltd. is a premium FMCG company from the Himalayan foothills of West Bengal, delivering safe, hygienic, and high-quality food products — Tea, Spices, Fox Nuts, Honey and more.',

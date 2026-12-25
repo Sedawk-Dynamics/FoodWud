@@ -2,6 +2,9 @@
 
 import { useRef, useState } from 'react'
 import { motion, useInView } from 'framer-motion'
+import WhatsAppIcon from './WhatsAppIcon'
+import { FloatingLeaves, SplitWords } from './fx'
+import { phoneLines, whatsappLink } from '@/lib/contact'
 
 // Web3Forms public access key (safe to ship in client code; it only allows form submissions to the account's inbox)
 const WEB3FORMS_ACCESS_KEY = 'fe1cca0f-560f-46e7-9b6c-645cd3961f60'
@@ -41,7 +44,11 @@ export default function ContactSection() {
     }
   }
 
-  const contactItems: { icon: React.ReactNode; label: string; lines: { text: string; href?: string }[] }[] = [
+  const contactItems: {
+    icon: React.ReactNode
+    label: string
+    lines: { text: string; href?: string; tag?: string; external?: boolean }[]
+  }[] = [
     {
       icon: (
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -58,11 +65,7 @@ export default function ContactSection() {
         </svg>
       ),
       label: 'Phone & WhatsApp',
-      lines: [
-        { text: '1800 889 4762 (Toll Free & WhatsApp)', href: 'tel:18008894762' },
-        { text: '+91 90312 32418', href: 'tel:+919031232418' },
-        { text: '+91 97092 61965', href: 'tel:+919709261965' },
-      ],
+      lines: phoneLines.map((p) => ({ text: p.display, href: p.href, tag: p.tag, external: p.external })),
     },
     {
       icon: (
@@ -88,7 +91,8 @@ export default function ContactSection() {
   ]
 
   return (
-    <section id="contact" ref={ref} className="py-24 lg:py-32 bg-[#0d3d1a] relative">
+    <section id="contact" ref={ref} className="py-24 lg:py-32 bg-[#0d3d1a] relative overflow-hidden">
+      <FloatingLeaves color="#c9a227" opacity={0.08} />
       {/* Background radial */}
       <div className="absolute inset-0">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_rgba(201,162,39,0.08)_0%,_transparent_60%)]" />
@@ -109,7 +113,7 @@ export default function ContactSection() {
             <span className="h-px w-12 bg-[#c9a227]" />
           </div>
           <h2 className="font-serif text-4xl md:text-5xl lg:text-6xl text-white mb-4 text-balance">
-            Let&apos;s <span className="text-gold-gradient">Connect</span>
+            <SplitWords text="Let's" /> <SplitWords text="Connect" className="text-gold-animated" delay={0.15} />
           </h2>
           <p className="text-white/60 text-base max-w-lg mx-auto leading-relaxed">
             Whether you are a retailer, distributor, or an enthusiast — we would love to hear from you. Reach out and explore partnership opportunities.
@@ -140,7 +144,28 @@ export default function ContactSection() {
                 <div>
                   <p className="text-[#c9a227] text-xs font-semibold uppercase tracking-wide mb-1">{item.label}</p>
                   {item.lines.map((line) =>
-                    line.href ? (
+                    line.tag ? (
+                      <a
+                        key={line.text}
+                        href={line.href}
+                        {...(line.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                        className="group flex items-center gap-2.5 py-0.5 text-white/75 hover:text-[#c9a227] text-sm leading-relaxed transition-colors"
+                      >
+                        <span
+                          className={`inline-flex items-center justify-center gap-1 w-[84px] flex-shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide border ${
+                            line.tag === 'WhatsApp'
+                              ? 'bg-[#25D366]/15 text-[#5ee08f] border-[#25D366]/40'
+                              : line.tag === 'Toll Free'
+                                ? 'bg-[#c9a227]/15 text-[#e6c45a] border-[#c9a227]/40'
+                                : 'bg-white/5 text-white/60 border-white/15'
+                          }`}
+                        >
+                          {line.tag === 'WhatsApp' && <WhatsAppIcon size={11} />}
+                          {line.tag}
+                        </span>
+                        {line.text}
+                      </a>
+                    ) : line.href ? (
                       <a
                         key={line.text}
                         href={line.href}
@@ -185,6 +210,17 @@ export default function ContactSection() {
                 Partner with Foodwud and grow together. Share your territory and requirement in the form and our team will connect with you.
               </p>
             </div>
+
+            {/* WhatsApp CTA */}
+            <a
+              href={whatsappLink()}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center justify-center gap-2.5 w-full py-3.5 rounded-2xl bg-[#25D366] text-white font-semibold text-sm hover:bg-[#1ebe5b] shadow-lg shadow-[#25D366]/20 transition-colors"
+            >
+              <WhatsAppIcon size={20} />
+              Chat with us on WhatsApp
+            </a>
           </motion.div>
 
           {/* Contact Form */}

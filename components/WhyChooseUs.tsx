@@ -3,6 +3,7 @@
 import { useRef } from 'react'
 import { motion, useInView } from 'framer-motion'
 import Image from 'next/image'
+import { FloatingLeaves, SplitWords, SpotlightCard } from './fx'
 
 const reasons = [
   {
@@ -79,13 +80,37 @@ const reasons = [
   },
 ]
 
+function ReasonCard({ r, delay, inView }: { r: (typeof reasons)[number]; delay: number; inView: boolean }) {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 30 }}
+      animate={inView ? { opacity: 1, y: 0 } : {}}
+      transition={{ duration: 0.6, delay }}
+      whileHover={{ y: -4 }}
+    >
+      <SpotlightCard className="rounded-2xl bg-white border border-[#d4e8d4] hover:border-[#c9a227] hover:shadow-xl hover:shadow-green-900/10 transition-[border-color,box-shadow] duration-300 group">
+        <div className="flex items-start gap-4 p-5">
+          <div className="w-11 h-11 rounded-xl bg-[#e8f5e9] group-hover:bg-[#0d3d1a] flex items-center justify-center text-[#1a5c2a] group-hover:text-[#c9a227] transition-all duration-300 flex-shrink-0 group-hover:rotate-[-8deg] group-hover:scale-110">
+            {r.icon}
+          </div>
+          <div>
+            <p className="font-semibold text-[#0d3d1a] text-sm mb-1">{r.title}</p>
+            <p className="text-[#4a6650] text-xs leading-relaxed">{r.desc}</p>
+          </div>
+        </div>
+      </SpotlightCard>
+    </motion.div>
+  )
+}
+
 export default function WhyChooseUs() {
   const ref = useRef(null)
   const inView = useInView(ref, { once: true, margin: '-80px' })
 
   return (
-    <section id="why-us" ref={ref} className="py-24 lg:py-32 bg-[#faf8f2]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="why-us" ref={ref} className="relative py-24 lg:py-32 bg-[#faf8f2] overflow-hidden">
+      <FloatingLeaves opacity={0.08} />
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Label */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -104,7 +129,7 @@ export default function WhyChooseUs() {
             <span className="h-px w-12 bg-[#c9a227]" />
           </div>
           <h2 className="font-serif text-4xl md:text-5xl lg:text-6xl text-[#0d3d1a] mb-4 text-balance">
-            The Foodwud <span className="italic text-green-gradient">Difference</span>
+            <SplitWords text="The Foodwud" /> <SplitWords text="Difference" className="italic text-green-gradient" delay={0.2} />
           </h2>
           <p className="text-[#4a6650] text-base max-w-xl mx-auto leading-relaxed">
             Good food builds good life. We combine heritage, science, and passion to bring you food products that you can trust, love, and share.
@@ -117,12 +142,16 @@ export default function WhyChooseUs() {
               { title: 'ISO Certified', sub: '9001:2015' },
               { title: 'FSSAI Certified', sub: '22826080000524' },
               { title: 'IEC Registered', sub: 'AAGCF7122F' },
-            ].map((cert) => (
-              <div
+            ].map((cert, i) => (
+              <motion.div
                 key={cert.title}
-                className="flex items-center gap-3 px-5 py-3 rounded-2xl bg-white border border-[#d4e8d4]"
+                initial={{ opacity: 0, y: 16, scale: 0.9 }}
+                animate={inView ? { opacity: 1, y: 0, scale: 1 } : {}}
+                transition={{ type: 'spring', stiffness: 220, damping: 18, delay: 0.3 + i * 0.1 }}
+                whileHover={{ y: -4 }}
+                className="group flex items-center gap-3 px-5 py-3 rounded-2xl bg-white border border-[#d4e8d4] hover:border-[#c9a227] hover:shadow-lg hover:shadow-green-900/10 transition-[border-color,box-shadow] duration-300"
               >
-                <div className="w-9 h-9 rounded-full bg-[#0d3d1a] flex items-center justify-center flex-shrink-0">
+                <div className="w-9 h-9 rounded-full bg-[#0d3d1a] flex items-center justify-center flex-shrink-0 group-hover:scale-110 group-hover:rotate-[-8deg] transition-transform duration-300">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c9a227" strokeWidth="2.5">
                     <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
                     <path d="m9 12 2 2 4-4" />
@@ -132,7 +161,7 @@ export default function WhyChooseUs() {
                   <p className="text-[#0d3d1a] font-semibold text-sm leading-tight">{cert.title}</p>
                   <p className="text-[#4a6650] text-xs font-mono mt-0.5">{cert.sub}</p>
                 </div>
-              </div>
+              </motion.div>
             ))}
           </div>
         </motion.div>
@@ -141,21 +170,7 @@ export default function WhyChooseUs() {
           {/* Left Column */}
           <div className="lg:col-span-2 grid grid-cols-1 gap-4">
             {reasons.slice(0, 4).map((r, i) => (
-              <motion.div
-                key={r.title}
-                initial={{ opacity: 0, y: 30 }}
-                animate={inView ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.6, delay: i * 0.1 }}
-                className="flex items-start gap-4 p-5 rounded-2xl bg-white border border-[#d4e8d4] hover:border-[#c9a227] hover:shadow-md transition-all duration-300 group"
-              >
-                <div className="w-11 h-11 rounded-xl bg-[#e8f5e9] group-hover:bg-[#0d3d1a] flex items-center justify-center text-[#1a5c2a] group-hover:text-[#c9a227] transition-all duration-300 flex-shrink-0">
-                  {r.icon}
-                </div>
-                <div>
-                  <p className="font-semibold text-[#0d3d1a] text-sm mb-1">{r.title}</p>
-                  <p className="text-[#4a6650] text-xs leading-relaxed">{r.desc}</p>
-                </div>
-              </motion.div>
+              <ReasonCard key={r.title} r={r} delay={i * 0.1} inView={inView} />
             ))}
           </div>
 
@@ -166,18 +181,20 @@ export default function WhyChooseUs() {
             transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1], delay: 0.2 }}
             className="lg:col-span-1 flex justify-center"
           >
-            <div className="relative w-56 h-80 rounded-full overflow-hidden border-4 border-[#c9a227]/30 shadow-2xl shadow-green-900/20">
-              <Image
-                src="/images/quality-lab.png"
-                alt="Foodwud quality assurance"
-                fill
-                className="object-cover"
-                sizes="224px"
-              />
-              <div className="absolute inset-0 bg-gradient-to-b from-transparent to-[#0d3d1a]/40" />
-              {/* Center badge */}
-              <div className="absolute bottom-6 left-1/2 -translate-x-1/2 bg-[#c9a227] text-[#0d3d1a] text-xs font-bold px-4 py-2 rounded-full whitespace-nowrap shadow-lg">
-                Quality Assured
+            <div className="animate-bob-slow">
+              <div className="group relative w-56 h-80 rounded-full overflow-hidden border-4 border-[#c9a227]/40 shadow-2xl shadow-green-900/20 animate-halo">
+                <Image
+                  src="/images/quality-lab.png"
+                  alt="Foodwud quality assurance"
+                  fill
+                  className="object-cover group-hover:scale-110 transition-transform duration-1000"
+                  sizes="224px"
+                />
+                <div className="absolute inset-0 bg-gradient-to-b from-transparent to-[#0d3d1a]/40" />
+                {/* Center badge */}
+                <div className="shine-sweep absolute bottom-6 left-1/2 -translate-x-1/2 bg-[#c9a227] text-[#0d3d1a] text-xs font-bold px-4 py-2 rounded-full whitespace-nowrap shadow-lg">
+                  Quality Assured
+                </div>
               </div>
             </div>
           </motion.div>
@@ -185,21 +202,7 @@ export default function WhyChooseUs() {
           {/* Right Column */}
           <div className="lg:col-span-2 grid grid-cols-1 gap-4">
             {reasons.slice(4).map((r, i) => (
-              <motion.div
-                key={r.title}
-                initial={{ opacity: 0, y: 30 }}
-                animate={inView ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.6, delay: i * 0.1 + 0.1 }}
-                className="flex items-start gap-4 p-5 rounded-2xl bg-white border border-[#d4e8d4] hover:border-[#c9a227] hover:shadow-md transition-all duration-300 group"
-              >
-                <div className="w-11 h-11 rounded-xl bg-[#e8f5e9] group-hover:bg-[#0d3d1a] flex items-center justify-center text-[#1a5c2a] group-hover:text-[#c9a227] transition-all duration-300 flex-shrink-0">
-                  {r.icon}
-                </div>
-                <div>
-                  <p className="font-semibold text-[#0d3d1a] text-sm mb-1">{r.title}</p>
-                  <p className="text-[#4a6650] text-xs leading-relaxed">{r.desc}</p>
-                </div>
-              </motion.div>
+              <ReasonCard key={r.title} r={r} delay={i * 0.1 + 0.1} inView={inView} />
             ))}
           </div>
         </div>

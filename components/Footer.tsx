@@ -2,17 +2,23 @@
 
 import { motion } from 'framer-motion'
 import Image from 'next/image'
+import { usePathname, useRouter } from 'next/navigation'
+import WhatsAppIcon from './WhatsAppIcon'
+import { phoneLines, whatsappLink } from '@/lib/contact'
 
 const footerLinks = {
   Company: [
     { label: 'About Us', href: '#about' },
+    { label: 'Our Founder', href: '/founder' },
     { label: 'Our Products', href: '#products' },
     { label: 'Our Brands', href: '#brands' },
+    { label: 'Tea Guide', href: '/tea-guide' },
     { label: 'Why Choose Us', href: '#why-us' },
     { label: 'Contact Us', href: '#contact' },
   ],
   Products: [
     { label: 'Upton Tea', href: '#products' },
+    { label: 'How to Brew Upton Tea', href: '/tea-guide#chai' },
     { label: 'Spice Range — Coming Soon', href: '#products' },
     { label: 'Fox Nuts (Makhana) — Upcoming', href: '#products' },
     { label: 'Mustard Oil — Upcoming', href: '#products' },
@@ -26,6 +32,11 @@ const footerLinks = {
 }
 
 const socials = [
+  {
+    label: 'WhatsApp',
+    href: whatsappLink(),
+    icon: <WhatsAppIcon size={16} />,
+  },
   {
     label: 'Facebook',
     href: 'https://www.facebook.com/foodwud',
@@ -67,16 +78,24 @@ const socials = [
 ]
 
 export default function Footer() {
+  const pathname = usePathname()
+  const router = useRouter()
+
   const scrollToSection = (href: string) => {
     if (href === '#') return
-    const el = document.querySelector(href)
+    if (href.startsWith('/')) {
+      router.push(href)
+      return
+    }
+    const el = pathname === '/' ? document.querySelector(href) : null
     if (el) el.scrollIntoView({ behavior: 'smooth' })
+    else router.push(`/${href}`)
   }
 
   return (
     <footer className="bg-[#080f09] text-white">
       {/* Top CTA Banner */}
-      <div className="bg-[#c9a227] py-12 relative overflow-hidden">
+      <div className="shine-sweep bg-[#c9a227] py-12 relative overflow-hidden">
         <div className="absolute inset-0 opacity-10">
           <div
             className="w-full h-full"
@@ -100,7 +119,7 @@ export default function Footer() {
               onClick={() => scrollToSection('#contact')}
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.97 }}
-              className="flex-shrink-0 flex items-center gap-3 bg-[#0d3d1a] text-[#c9a227] px-8 py-4 rounded-full font-semibold text-sm hover:bg-[#1a5c2a] transition-colors cursor-pointer"
+              className="flex-shrink-0 flex items-center gap-3 bg-[#0d3d1a] text-[#c9a227] px-8 py-4 rounded-full font-semibold text-sm hover:bg-[#1a5c2a] transition-colors cursor-pointer animate-halo"
             >
               Get In Touch
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
@@ -140,10 +159,18 @@ export default function Footer() {
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="mt-0.5 flex-shrink-0">
                   <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
                 </svg>
-                <span className="flex flex-wrap gap-x-2">
-                  <a href="tel:08062179167" className="hover:text-[#c9a227] transition-colors">080 6217 9167</a>
-                  <a href="tel:+919031232418" className="hover:text-[#c9a227] transition-colors">+91 90312 32418</a>
-                  <a href="tel:+919709261965" className="hover:text-[#c9a227] transition-colors">+91 97092 61965</a>
+                <span className="flex flex-col gap-1">
+                  {phoneLines.map((p) => (
+                    <a
+                      key={p.display}
+                      href={p.href}
+                      {...(p.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                      className="hover:text-[#c9a227] transition-colors"
+                    >
+                      <span className={p.tag === 'WhatsApp' ? 'text-[#5ee08f]/80' : 'text-[#c9a227]/80'}>{p.tag}:</span>{' '}
+                      {p.display}
+                    </a>
+                  ))}
                 </span>
               </div>
               <div className="flex items-center gap-2">
@@ -197,6 +224,8 @@ export default function Footer() {
                   <a
                     key={s.label}
                     href={s.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     aria-label={s.label}
                     className="w-9 h-9 rounded-full border border-white/15 flex items-center justify-center text-white/50 hover:text-[#0d3d1a] hover:bg-[#c9a227] hover:border-[#c9a227] transition-all duration-300"
                   >

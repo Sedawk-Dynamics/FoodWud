@@ -3,6 +3,9 @@
 import { useRef } from 'react'
 import { motion, useInView } from 'framer-motion'
 import Image from 'next/image'
+import Link from 'next/link'
+import { founder, founderDisplayName } from '@/lib/founder'
+import { SplitWords } from './fx'
 
 export default function CEOMessage() {
   const ref = useRef(null)
@@ -26,7 +29,7 @@ export default function CEOMessage() {
             <span className="h-px w-12 bg-[#c9a227]" />
           </div>
           <h2 className="font-serif text-4xl md:text-5xl text-[#0d3d1a] text-balance">
-            A Message From Leadership
+            <SplitWords text="A Message From" /> <SplitWords text="Leadership" className="italic text-green-gradient" delay={0.2} />
           </h2>
         </motion.div>
 
@@ -38,13 +41,13 @@ export default function CEOMessage() {
             transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-2 flex flex-col items-center lg:items-start"
           >
-            <div className="relative">
-              <div className="relative w-64 h-80 lg:w-72 lg:h-96 rounded-3xl overflow-hidden shadow-2xl shadow-green-900/20">
+            <div className="relative animate-bob-slow">
+              <div className="group relative w-64 h-80 lg:w-72 lg:h-96 rounded-3xl overflow-hidden shadow-2xl shadow-green-900/20">
                 <Image
-                  src="/founder-image.jpeg"
-                  alt="Founder and CEO of Foodwud Private Limited"
+                  src={founder.photo}
+                  alt={`${founderDisplayName}, ${founder.company}`}
                   fill
-                  className="object-cover object-top"
+                  className="object-cover object-top group-hover:scale-105 transition-transform duration-1000"
                   sizes="300px"
                 />
               </div>
@@ -53,7 +56,7 @@ export default function CEOMessage() {
               <div className="absolute -bottom-2 -right-2 w-full h-full rounded-3xl border border-[#c9a227]/15 -z-10" />
 
               {/* Quote badge */}
-              <div className="absolute -top-4 -right-4 w-12 h-12 rounded-full bg-[#c9a227] flex items-center justify-center shadow-lg">
+              <div className="absolute -top-4 -right-4 w-12 h-12 rounded-full bg-[#c9a227] flex items-center justify-center shadow-lg animate-halo">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="#0d3d1a">
                   <path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z" />
                   <path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z" />
@@ -62,8 +65,11 @@ export default function CEOMessage() {
             </div>
 
             <div className="mt-8 text-center lg:text-left">
-              <p className="font-serif text-xl text-[#0d3d1a] font-semibold">Founder & CEO</p>
-              <p className="text-[#c9a227] text-sm font-medium mt-1">Foodwud Private Limited</p>
+              <p className="font-serif text-xl text-[#0d3d1a] font-semibold">{founderDisplayName}</p>
+              <p className="text-[#c9a227] text-sm font-medium mt-1">
+                {founder.name ? `${founder.title}, ` : ''}
+                {founder.company}
+              </p>
               <div className="flex items-center gap-1 mt-3 justify-center lg:justify-start">
                 {[1, 2, 3, 4, 5].map((s) => (
                   <svg key={s} width="14" height="14" viewBox="0 0 24 24" fill="#c9a227">
@@ -71,6 +77,15 @@ export default function CEOMessage() {
                   </svg>
                 ))}
               </div>
+              <Link
+                href="/founder"
+                className="inline-flex items-center gap-2 mt-6 bg-[#0d3d1a] text-[#e6c45a] px-6 py-3 rounded-full text-sm font-semibold hover:bg-[#1a5c2a] transition-colors"
+              >
+                Meet Our Founder
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                  <path d="M5 12h14M12 5l7 7-7 7" />
+                </svg>
+              </Link>
             </div>
           </motion.div>
 
@@ -89,25 +104,23 @@ export default function CEOMessage() {
 
               <div className="relative space-y-4 pt-4">
                 <p className="text-[#1a5c2a] font-semibold text-sm tracking-wide uppercase mb-6">
-                  — To our valued customers and partners
+                  — {founder.message.salutation}
                 </p>
 
                 <p className="text-[#2d4a35] text-base lg:text-lg leading-relaxed font-serif italic">
-                  &ldquo;At Foodwud, we believe that quality food begins with trust. Our journey started with a simple vision — to bring safe, hygienic, and high-quality food products to consumers through reliable packaging and a brand they can depend on.&rdquo;
+                  &ldquo;{founder.message.lead}&rdquo;
                 </p>
 
-                <p className="text-[#4a6650] text-sm lg:text-base leading-relaxed mt-4">
-                  Every product carrying the Foodwud name reflects our commitment to excellence, consistency, and customer satisfaction. In today&apos;s fast-changing marketplace, consumers seek products that are not only affordable but also trustworthy — and we are dedicated to meeting those expectations.
-                </p>
-
-                <p className="text-[#4a6650] text-sm lg:text-base leading-relaxed">
-                  As we continue to grow, our mission remains unchanged: to create products that enrich everyday lives and establish Foodwud as a respected and trusted FMCG brand. We are grateful for the support and confidence placed in us.
-                </p>
+                {founder.message.body.map((p, i) => (
+                  <p key={i} className={`text-[#4a6650] text-sm lg:text-base leading-relaxed ${i === 0 ? 'mt-4' : ''}`}>
+                    {p}
+                  </p>
+                ))}
 
                 <div className="pt-4 border-t border-[#d4e8d4] flex items-center justify-between flex-wrap gap-4">
                   <p className="text-[#0d3d1a] font-semibold text-sm">
                     Warm Regards,<br />
-                    <span className="font-serif text-lg text-[#1a5c2a]">Founder & CEO</span>
+                    <span className="font-serif text-lg text-[#1a5c2a]">{founderDisplayName}</span>
                   </p>
                   <Image
                     src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-EzMT6aFTP81C5n6QG77TolKBFEo7yZ.png"

@@ -3,6 +3,11 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion, useInView } from 'framer-motion'
 import Image from 'next/image'
+import Link from 'next/link'
+import { teaRanges, startingPrice, type TeaRange } from '@/lib/products'
+import { whatsappLink } from '@/lib/contact'
+import WhatsAppIcon from './WhatsAppIcon'
+import { FloatingLeaves, SplitWords } from './fx'
 
 type Variant = {
   size: string
@@ -25,75 +30,12 @@ type Product = {
   details: { label: string; value: string }[]
 }
 
-type Pack = {
-  size: string
-  price: string
-}
-
-type TeaRange = {
-  label: string
-  name: string
-  tagline: string
-  image: string
-  alt: string
-  premium?: boolean
-  packs: Pack[]
-}
-
 const featured = {
   name: 'Upton Tea',
   category: 'Tea',
   tagline: 'Every Sip, Pure Satisfaction',
   desc: 'Experience the rich aroma and balanced flavour of our premium Assam and Himalayan hill tea blend, carefully selected and hygienically packed to bring freshness and quality to every cup.',
-  ranges: [
-    {
-      label: 'Pouch',
-      name: 'Upton Tea',
-      tagline: 'Premium Blended Tea',
-      image: '/image.png',
-      alt: 'Upton Tea premium blended tea pouch',
-      packs: [
-        { size: 'Sachet', price: '₹5' },
-        { size: 'Sachet', price: '₹10' },
-        { size: '50g', price: '₹26' },
-        { size: '100g', price: '₹52' },
-      ],
-    },
-    {
-      label: 'Gold',
-      name: 'Upton Tea Gold',
-      tagline: 'Unfold Perfection',
-      image: '/products/upton-tea-gold.jpeg',
-      alt: 'Upton Tea Gold 250g pouch',
-      packs: [{ size: '250g', price: '₹127' }],
-    },
-    {
-      label: 'Jar Premium',
-      name: 'Upton Tea Jar Premium',
-      tagline: 'CTC Black Tea · Strong, Aromatic, Refreshing',
-      image: '/products/upton-tea-jar-premium.jpeg',
-      alt: 'Upton Tea Premium CTC black tea jar',
-      packs: [
-        { size: '250g', price: '₹95' },
-        { size: '500g', price: '₹190' },
-        { size: '1kg', price: '₹380' },
-        { size: '3kg', price: '₹1120' },
-      ],
-    },
-    {
-      label: 'Jar Platinum',
-      name: 'Upton Tea Jar Platinum',
-      tagline: 'Pure Taste · Natural Goodness',
-      image: '/products/upton-tea-jar-platinum.jpeg',
-      alt: 'Upton Tea Platinum jar',
-      premium: true,
-      packs: [
-        { size: '250g', price: '₹118' },
-        { size: '500g', price: '₹236' },
-        { size: '1kg', price: '₹472' },
-      ],
-    },
-  ] satisfies TeaRange[],
+  ranges: teaRanges,
   highlights: ['Rich Aroma', 'Strong Colour', 'Refreshing Taste', 'Hygienically Packed', 'Excellent Value for Money'],
   details: [
     { label: 'Blend', value: 'Premium Assam & Himalayan Hill' },
@@ -272,6 +214,100 @@ function ProductGallery({
   )
 }
 
+/* ------------------------------ Available now --------------------------- */
+
+function TeaCard({ range, delay }: { range: TeaRange; delay: number }) {
+  return (
+    <motion.article
+      initial={{ opacity: 0, y: 40 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: '-60px' }}
+      transition={{ duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] as const }}
+      className={`group flex flex-col rounded-3xl bg-white/[0.04] border overflow-hidden transition-all duration-500 hover:-translate-y-1 hover:shadow-2xl hover:shadow-black/30 ${
+        range.premium ? 'border-[#c9a227]/40 hover:border-[#c9a227]' : 'border-white/10 hover:border-[#c9a227]/40'
+      }`}
+    >
+      {/* Image */}
+      <div className="relative aspect-[4/5] overflow-hidden bg-[#0a2e14]">
+        <Image
+          src={range.photo}
+          alt={range.alt}
+          fill
+          className="object-cover group-hover:scale-105 transition-transform duration-700"
+          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+        />
+        <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[#0d3d1a]/70 to-transparent" />
+
+        <div className="absolute top-4 left-4">
+          <span className="px-3 py-1.5 rounded-full text-[10px] font-bold uppercase tracking-[0.12em] bg-black/40 backdrop-blur-sm text-white/90 border border-white/20">
+            {range.label}
+          </span>
+        </div>
+        <div className="absolute top-4 right-4">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[10px] font-bold uppercase tracking-[0.12em] bg-white text-[#0d3d1a] shadow-lg">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#25D366]" />
+            Available
+          </span>
+        </div>
+        {range.premium && (
+          <div className="absolute bottom-4 left-4">
+            <span className="px-3 py-1.5 rounded-full text-[10px] font-bold uppercase tracking-[0.12em] bg-[#c9a227] text-[#0d3d1a] shadow-lg">
+              Premium
+            </span>
+          </div>
+        )}
+        <div className="absolute bottom-4 right-4 text-right">
+          <p className="text-white/70 text-[10px] uppercase tracking-wider leading-none mb-1">From</p>
+          <p className="text-white font-semibold text-xl leading-none">{startingPrice(range)}</p>
+        </div>
+      </div>
+
+      {/* Content */}
+      <div className="flex flex-col flex-1 p-5">
+        <p className="text-[#c9a227] text-[10px] font-bold tracking-[0.16em] uppercase mb-2 line-clamp-1" title={range.tagline}>
+          {range.tagline}
+        </p>
+        <h3 className="font-serif text-xl text-white mb-1">{range.name}</h3>
+        <p className="text-white/45 text-xs mb-4">{range.format}</p>
+
+        <p className="text-white/35 text-[10px] font-semibold uppercase tracking-wider mb-2">Packs &amp; Prices</p>
+        <div className="grid grid-cols-2 gap-1.5 mb-5">
+          {range.packs.map((pack) => (
+            <div
+              key={`${pack.size}-${pack.price}`}
+              className="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg text-xs bg-white/5 border border-white/10"
+            >
+              <span className="text-white/60">{pack.size}</span>
+              <span className="text-white font-semibold">{pack.price}</span>
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-auto flex items-center justify-between gap-3 pt-2">
+          <Link
+            href="/tea-guide#chai"
+            className="inline-flex items-center gap-1.5 text-[#c9a227] text-[11px] font-semibold uppercase tracking-wider hover:text-[#e6c45a] transition-colors"
+          >
+            Brewing Guide
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+              <path d="M5 12h14M12 5l7 7-7 7" />
+            </svg>
+          </Link>
+          <a
+            href={whatsappLink(`Hi Foodwud, I'd like to order ${range.name}. Please share availability.`)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-[11px] font-semibold bg-[#c9a227] text-[#0d3d1a] hover:bg-[#e6c45a] transition-colors duration-300"
+          >
+            <WhatsAppIcon size={13} />
+            Order
+          </a>
+        </div>
+      </div>
+    </motion.article>
+  )
+}
+
 /* ------------------------------ Coming Soon ----------------------------- */
 
 function UpcomingCard({ product, delay }: { product: Product; delay: number }) {
@@ -424,6 +460,7 @@ export default function ProductsSection() {
         />
       </div>
 
+      <FloatingLeaves color="#c9a227" opacity={0.1} />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Header */}
         <motion.div
@@ -443,7 +480,7 @@ export default function ProductsSection() {
             <span className="h-px w-12 bg-[#c9a227]" />
           </div>
           <h2 className="font-serif text-4xl md:text-5xl lg:text-6xl text-white mb-4 text-balance">
-            Goodness for <span className="shimmer-text">Every Moment</span>
+            <SplitWords text="Goodness for" /> <SplitWords text="Every Moment" className="text-gold-animated" delay={0.2} />
           </h2>
           <p className="text-white/60 text-base max-w-2xl mx-auto leading-relaxed">
             Delivering Purity. Packaging Trust. Serving Every Home.
@@ -580,6 +617,47 @@ export default function ProductsSection() {
             </motion.button>
           </div>
         </motion.div>
+
+        {/* ------------------------ Available now grid -------------------- */}
+        <div className="mb-20">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-60px' }}
+            transition={{ duration: 0.6 }}
+            className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 pb-6 border-b border-white/10"
+          >
+            <div>
+              <div className="flex items-center gap-2 mb-2">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#25D366]" />
+                <span className="text-[#c9a227] text-[11px] font-bold tracking-[0.2em] uppercase">
+                  Available Now
+                </span>
+              </div>
+              <h3 className="font-serif text-2xl md:text-3xl text-white">The Upton Tea Range</h3>
+            </div>
+            <div className="flex flex-col sm:items-end gap-3">
+              <p className="text-white/50 text-sm max-w-md sm:text-right leading-relaxed">
+                Four Upton Tea packs to choose from, from a ₹5 sachet to a 3kg jar.
+              </p>
+              <Link
+                href="/tea-guide"
+                className="inline-flex items-center gap-2 text-[#c9a227] text-xs font-semibold uppercase tracking-wider hover:text-[#e6c45a] transition-colors"
+              >
+                Read the Tea Guide
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                  <path d="M5 12h14M12 5l7 7-7 7" />
+                </svg>
+              </Link>
+            </div>
+          </motion.div>
+
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {teaRanges.map((range, i) => (
+              <TeaCard key={range.id} range={range} delay={i * 0.1} />
+            ))}
+          </div>
+        </div>
 
         {/* ------------------------ Coming soon grid ---------------------- */}
         <div className="mb-24">
